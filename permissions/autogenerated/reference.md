@@ -12,8 +12,11 @@ It allows access to all torch commands.
 - `allow-check`
 - `allow-disable`
 - `allow-enable`
+- `allow-get-level`
 - `allow-is-available`
 - `allow-is-enabled`
+- `allow-is-level-supported`
+- `allow-set-level`
 - `allow-toggle`
 
 ## Permission Table
@@ -106,6 +109,32 @@ Denies the enable command without any pre-configured scope.
 <tr>
 <td>
 
+`torch:allow-get-level`
+
+</td>
+<td>
+
+Enables the get_level command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:deny-get-level`
+
+</td>
+<td>
+
+Denies the get_level command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
 `torch:allow-is-available`
 
 </td>
@@ -151,6 +180,58 @@ Enables the is_enabled command without any pre-configured scope.
 <td>
 
 Denies the is_enabled command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:allow-is-level-supported`
+
+</td>
+<td>
+
+Enables the is_level_supported command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:deny-is-level-supported`
+
+</td>
+<td>
+
+Denies the is_level_supported command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:allow-set-level`
+
+</td>
+<td>
+
+Enables the set_level command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:deny-set-level`
+
+</td>
+<td>
+
+Denies the set_level command without any pre-configured scope.
 
 </td>
 </tr>

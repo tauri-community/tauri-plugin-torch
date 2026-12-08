@@ -12,6 +12,10 @@ pub enum Error {
     /// [`std::io::ErrorKind::Unsupported`].
     #[error(transparent)]
     Io(#[from] std::io::Error),
+    /// A torch level outside `0 < level <= 1` was passed to
+    /// [`Torch::set_level`](crate::Torch::set_level).
+    #[error("The torch level must be greater than 0 and at most 1, got {0}")]
+    InvalidLevel(f64),
     /// Failed to run a command on the mobile plugin implementation (Kotlin on Android, Swift on
     /// iOS). This includes the native side rejecting the call, e.g. because the device has no
     /// torch or the camera is held by another app.

@@ -12,7 +12,10 @@ permissions = [
   "allow-check",
   "allow-disable",
   "allow-enable",
+  "allow-get-level",
   "allow-is-available",
   "allow-is-enabled",
+  "allow-is-level-supported",
+  "allow-set-level",
   "allow-toggle",
 ]

@@ -21,8 +21,9 @@ fn unsupported() -> crate::Error {
 /// Access to the torch APIs.
 ///
 /// Desktop has no torch: [`Self::is_available`], [`Self::is_enabled`], [`Self::check`] and the
-/// legacy [`Self::toggle`] with `payload.value` set report it as off, and [`Self::enable`],
-/// [`Self::disable`] and [`Self::toggle`] without a value return an
+/// legacy [`Self::toggle`] with `payload.value` set report it as off, [`Self::is_level_supported`]
+/// returns `false` and [`Self::get_level`] `None`, and [`Self::enable`], [`Self::disable`],
+/// [`Self::set_level`] and [`Self::toggle`] without a value return an
 /// [`std::io::ErrorKind::Unsupported`] error.
 pub struct Torch<R: Runtime>(#[allow(dead_code)] AppHandle<R>);
 
@@ -60,6 +61,28 @@ impl<R: Runtime> Torch<R> {
 
     /// Whether the torch is currently on.
     pub fn is_enabled(&self) -> Result<bool> {
+        Ok(false)
+    }
+
+    /// Turns the torch on at `level`, in `0 < level <= 1`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::InvalidLevel`](crate::Error::InvalidLevel) for a level out of range, and
+    /// an [`std::io::ErrorKind::Unsupported`] error otherwise.
+    pub fn set_level(&self, level: f64) -> Result<()> {
+        crate::validate_level(level)?;
+        Err(unsupported())
+    }
+
+    /// The torch level: `None` when the level can't be controlled, which is always the case on
+    /// desktop.
+    pub fn get_level(&self) -> Result<Option<f64>> {
+        Ok(None)
+    }
+
+    /// Whether the torch level can be controlled with [`Self::set_level`].
+    pub fn is_level_supported(&self) -> Result<bool> {
         Ok(false)
     }
 }

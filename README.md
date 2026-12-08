@@ -101,6 +101,60 @@ On iOS, apps can't see the torch state set by Control Center or another app:
 while the flashlight is on from there, `isEnabled` returns `false` and `toggle`
 tries to turn the torch on.
 
+### Torch level (brightness)
+
+```ts
+import {
+    enable,
+    getLevel,
+    isLevelSupported,
+    setLevel,
+} from "@sosweetham/tauri-plugin-torch-api";
+
+if (await isLevelSupported()) {
+    await setLevel(0.25); // turns the torch on at a quarter strength
+    await setLevel(1); // brightest, the torch stays on
+    console.log(await getLevel()); // 1
+    await enable({ level: 0.5 }); // same as setLevel(0.5)
+}
+```
+
+Levels are normalised to `0 < level <= 1` and mapped to each device's own
+range, with `1` the brightest the torch can currently go. `setLevel` turns the
+torch on if it is off. It rejects levels out of range (including `0`: use
+`disable()` to turn the torch off), and rejects when the level can't be
+controlled.
+
+`getLevel` returns the current level while the torch is on, `0` while it is
+off, and `null` when the level can't be controlled. Devices only have a limited
+number of steps, so it can return a slightly different value than the one set.
+
+Platform support:
+
+-   **iOS**: every device with a torch. While the device is hot, iOS can cap
+    the torch below full brightness; `1` always maps to the brightest level
+    still available.
+-   **Android**: Android 13 (API 33) or newer, on devices whose flash unit has
+    more than one strength level. On older versions and single-level flash
+    units `isLevelSupported()` returns `false`.
+-   **Desktop**: not supported. `isLevelSupported()` returns `false`,
+    `getLevel()` returns `null` and `setLevel` rejects.
+
+The level is the torch's brightness only. Beam width (how wide or narrow the
+light is) can't be controlled on either platform: iOS 18 offers it on iPhones
+with an Adaptive True Tone flash (iPhone 14 Pro and later) only through the
+Dynamic Island, and neither AVFoundation, Android's camera2 nor CameraX has a
+public API for it.
+
+On Android, `enable()` and `toggle()` turn the torch on at the device's
+default level, which can be lower than the brightest, and turning the torch off
+resets the level to that default. On iOS they turn it on at the brightest level.
+
+During a [barcode scan](#barcode-scanner) on Android, the level goes through
+the scanner's camera (CameraX 1.5 or newer, which
+`tauri-plugin-barcode-scanner` 2.5.3+ ships), so support can differ from
+outside a scan: call `isLevelSupported()` again once the scan has started.
+
 ### Barcode scanner
 
 The torch can be controlled while a
@@ -229,7 +283,14 @@ use tauri_plugin_torch::TorchExt;
 if app.torch().is_available()? {
     app.torch().enable()?;
 }
+
+if app.torch().is_level_supported()? {
+    app.torch().set_level(0.5)?;
+    let level: Option<f64> = app.torch().get_level()?;
+}
 ```
+
+`set_level` returns `Error::InvalidLevel` for a level outside `0 < level <= 1`.
 
 ### Default Permission
 
@@ -245,8 +306,11 @@ It allows access to all torch commands.
 -   `allow-check`
 -   `allow-disable`
 -   `allow-enable`
+-   `allow-get-level`
 -   `allow-is-available`
 -   `allow-is-enabled`
+-   `allow-is-level-supported`
+-   `allow-set-level`
 -   `allow-toggle`
 
 ### Permission Table
@@ -339,6 +403,32 @@ Denies the enable command without any pre-configured scope.
 <tr>
 <td>
 
+`torch:allow-get-level`
+
+</td>
+<td>
+
+Enables the get_level command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:deny-get-level`
+
+</td>
+<td>
+
+Denies the get_level command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
 `torch:allow-is-available`
 
 </td>
@@ -384,6 +474,58 @@ Enables the is_enabled command without any pre-configured scope.
 <td>
 
 Denies the is_enabled command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:allow-is-level-supported`
+
+</td>
+<td>
+
+Enables the is_level_supported command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:deny-is-level-supported`
+
+</td>
+<td>
+
+Denies the is_level_supported command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:allow-set-level`
+
+</td>
+<td>
+
+Enables the set_level command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`torch:deny-set-level`
+
+</td>
+<td>
+
+Denies the set_level command without any pre-configured scope.
 
 </td>
 </tr>
