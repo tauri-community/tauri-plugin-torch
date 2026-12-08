@@ -133,14 +133,18 @@ Platform support:
 
 -   **iOS**: every device with a torch. While the device is hot, iOS can cap
     the torch below full brightness; `1` always maps to the brightest level
-    still available. This is the brightness only: the beam width control that
-    iOS 18 offers on iPhones with an Adaptive True Tone flash (iPhone 14 Pro
-    and later) has no public API, so apps can't set it on any model.
+    still available.
 -   **Android**: Android 13 (API 33) or newer, on devices whose flash unit has
     more than one strength level. On older versions and single-level flash
     units `isLevelSupported()` returns `false`.
 -   **Desktop**: not supported. `isLevelSupported()` returns `false`,
     `getLevel()` returns `null` and `setLevel` rejects.
+
+The level is the torch's brightness only. Beam width (how wide or narrow the
+light is) can't be controlled on either platform: iOS 18 offers it on iPhones
+with an Adaptive True Tone flash (iPhone 14 Pro and later) only through the
+Dynamic Island, and neither AVFoundation, Android's camera2 nor CameraX has a
+public API for it.
 
 On Android, `enable()` and `toggle()` turn the torch on at the device's
 default level, which can be lower than the brightest, and turning the torch off
