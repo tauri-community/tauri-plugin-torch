@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-is-level-supported"
+description = "Enables the is_level_supported command without any pre-configured scope."
+commands.allow = ["is_level_supported"]
+
+[[permission]]
+identifier = "deny-is-level-supported"
+description = "Denies the is_level_supported command without any pre-configured scope."
+commands.deny = ["is_level_supported"]

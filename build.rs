@@ -5,6 +5,9 @@ const COMMANDS: &[&str] = &[
     "toggle",
     "is_available",
     "is_enabled",
+    "set_level",
+    "get_level",
+    "is_level_supported",
 ];
 
 fn main() {

@@ -28,6 +28,15 @@ pub use desktop::Torch;
 #[cfg(mobile)]
 pub use mobile::Torch;
 
+/// Rejects torch levels outside `0 < level <= 1` (NaN included), before they reach the platform.
+pub(crate) fn validate_level(level: f64) -> Result<()> {
+    if level > 0.0 && level <= 1.0 {
+        Ok(())
+    } else {
+        Err(Error::InvalidLevel(level))
+    }
+}
+
 /// Extensions to [`tauri::App`], [`tauri::AppHandle`], [`tauri::WebviewWindow`], [`tauri::Webview`] and [`tauri::Window`] to access the torch APIs.
 pub trait TorchExt<R: Runtime> {
     /// Returns the [`Torch`] instance managed by the app.
@@ -49,7 +58,10 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             commands::disable,
             commands::toggle,
             commands::is_available,
-            commands::is_enabled
+            commands::is_enabled,
+            commands::set_level,
+            commands::get_level,
+            commands::is_level_supported
         ])
         .setup(|app, api| {
             #[cfg(mobile)]

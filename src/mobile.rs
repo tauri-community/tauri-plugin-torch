@@ -1,4 +1,4 @@
-use serde::{de::DeserializeOwned, Deserialize};
+use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use tauri::{
     plugin::{PluginApi, PluginHandle},
     AppHandle, Runtime,
@@ -32,6 +32,21 @@ struct AvailableResponse {
 #[derive(Deserialize)]
 struct EnabledResponse {
     enabled: bool,
+}
+
+#[derive(Serialize)]
+struct LevelRequest {
+    level: f64,
+}
+
+#[derive(Deserialize)]
+struct LevelResponse {
+    level: Option<f64>,
+}
+
+#[derive(Deserialize)]
+struct LevelSupportedResponse {
+    supported: bool,
 }
 
 /// Access to the torch APIs.
@@ -105,6 +120,50 @@ impl<R: Runtime> Torch<R> {
         self.0
             .run_mobile_plugin::<EnabledResponse>("isEnabled", ())
             .map(|r| r.enabled)
+            .map_err(Into::into)
+    }
+
+    /// Turns the torch on at `level`, in `0 < level <= 1`, or changes the level if it is already
+    /// on. The level is mapped to the device's own range: `1` is the brightest the torch can
+    /// currently go and small values the dimmest.
+    ///
+    /// On Android, [`Self::enable`] and [`Self::toggle`] turn the torch on at the device's default
+    /// level, which can be lower than `1`, and turning the torch off resets its level to that
+    /// default. On iOS they turn it on at the brightest level.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::InvalidLevel`](crate::Error::InvalidLevel) if `level` is out of range,
+    /// and [`Error::PluginInvoke`](crate::Error::PluginInvoke) if the level can't be controlled
+    /// (see [`Self::is_level_supported`]) or in the cases [`Self::enable`] fails.
+    pub fn set_level(&self, level: f64) -> Result<()> {
+        crate::validate_level(level)?;
+        self.0
+            .run_mobile_plugin("setLevel", LevelRequest { level })
+            .map_err(Into::into)
+    }
+
+    /// The torch level, in `0 < level <= 1` while the torch is on and `0` while it is off, or
+    /// `None` when the level can't be controlled (see [`Self::is_level_supported`]).
+    ///
+    /// Levels set with [`Self::set_level`] are rounded to the steps the device supports, so this
+    /// can differ slightly from the level that was set.
+    pub fn get_level(&self) -> Result<Option<f64>> {
+        self.0
+            .run_mobile_plugin::<LevelResponse>("getLevel", ())
+            .map(|r| r.level)
+            .map_err(Into::into)
+    }
+
+    /// Whether the torch level can be controlled with [`Self::set_level`].
+    ///
+    /// Always `true` on iOS devices with a torch. On Android it needs Android 13 (API 33) or newer
+    /// and a flash unit with more than one strength level; during a barcode scan it depends on
+    /// the scanner's camera instead.
+    pub fn is_level_supported(&self) -> Result<bool> {
+        self.0
+            .run_mobile_plugin::<LevelSupportedResponse>("isLevelSupported", ())
+            .map(|r| r.supported)
             .map_err(Into::into)
     }
 }

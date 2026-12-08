@@ -6,19 +6,51 @@
 .logo.svelte:hover {
     filter: drop-shadow(0 0 2em #ff3e00);
 }
+
+.level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+    margin: 1em 0;
+}
+
+.level input[type="range"] {
+    width: min(20em, 80vw);
+    padding: 0;
+    box-shadow: none;
+}
+
+.level .note {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.7;
+}
 </style>
 
 <script>
-import Greet from "./lib/Greet.svelte";
 import {
     disable,
     enable,
+    getLevel,
     isAvailable,
     isEnabled,
+    isLevelSupported,
+    setLevel,
     toggle,
 } from "@sosweetham/tauri-plugin-torch-api";
+import { onMount } from "svelte";
+import Greet from "./lib/Greet.svelte";
 
 let response = "";
+
+let levelSupported = null;
+let level = 1;
+
+let levelBusy = false;
+let pendingLevel = null;
+
+onMount(refreshLevelSupport);
 
 function updateResponse(returnValue) {
     response += `[${new Date().toLocaleTimeString()}] ${
@@ -47,8 +79,59 @@ async function offTorch() {
 }
 
 async function checkTorch() {
-    Promise.all([isAvailable(), isEnabled()])
-        .then(([available, enabled]) => updateResponse({ available, enabled }))
+    Promise.all([isAvailable(), isEnabled(), isLevelSupported(), getLevel()])
+        .then(([available, enabled, levelSupported, level]) =>
+            updateResponse({ available, enabled, levelSupported, level }),
+        )
+        .catch(updateResponse);
+    refreshLevelSupport();
+}
+
+async function refreshLevelSupport() {
+    try {
+        levelSupported = await isLevelSupported();
+        const current = await getLevel();
+        if (current) {
+            level = current;
+        }
+    } catch (e) {
+        levelSupported = false;
+        updateResponse(e);
+    }
+}
+
+async function applyLevel(value) {
+    pendingLevel = value;
+    if (levelBusy) {
+        return;
+    }
+    levelBusy = true;
+    while (pendingLevel !== null) {
+        const next = pendingLevel;
+        pendingLevel = null;
+        try {
+            await setLevel(next);
+        } catch (e) {
+            updateResponse(e);
+        }
+    }
+    levelBusy = false;
+}
+
+async function logLevel() {
+    while (levelBusy) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    getLevel()
+        .then((actual) =>
+            updateResponse(`Level set to ${level}, device reports ${actual}`),
+        )
+        .catch(updateResponse);
+}
+
+async function onTorchAtLevel() {
+    enable({ level })
+        .then(() => updateResponse(`Torch is on at level ${level}`))
         .catch(updateResponse);
 }
 </script>
@@ -58,6 +141,33 @@ async function checkTorch() {
     <button onclick={offTorch}> Turn Off Torch </button>
     <button onclick={toggleTorch}> Toggle Torch </button>
     <button onclick={checkTorch}> Check Torch </button>
+
+    <div class="level">
+        <label for="torch-level">
+            Torch level: {Math.round(level * 100)}%
+        </label>
+        <input
+            id="torch-level"
+            type="range"
+            min="0.01"
+            max="1"
+            step="0.01"
+            bind:value={level}
+            disabled={!levelSupported}
+            oninput={(e) => applyLevel(Number(e.currentTarget.value))}
+            onchange={logLevel}
+        />
+        <button onclick={onTorchAtLevel} disabled={!levelSupported}>
+            Turn On At Level
+        </button>
+        {#if levelSupported === false}
+            <p class="note">
+                Torch level control is not supported on this device. Android
+                needs Android 13 or newer and a flash unit with adjustable
+                strength; desktop has no torch.
+            </p>
+        {/if}
+    </div>
     <pre>{response}</pre>
     <h1>Welcome to Tauri!</h1>
 
