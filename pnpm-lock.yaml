@@ -33,7 +33,7 @@ importers:
       '@tauri-apps/api':
         specifier: ^2.0.0
         version: 2.5.0
-      '@tauri-community/tauri-plugin-torch-api':
+      '@tauri-community/tauri-plugin-torch':
         specifier: link:../..
         version: link:../..
     devDependencies:

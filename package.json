@@ -1,5 +1,5 @@
 {
-    "name": "@tauri-community/tauri-plugin-torch-api",
+    "name": "@tauri-community/tauri-plugin-torch",
     "version": "0.1.0",
     "author": "SoSweetHam <ham@kodski.com>",
     "description": "A simple flash/torch control plugin for Tauri applications.",

@@ -16,7 +16,7 @@
     },
     "dependencies": {
         "@tauri-apps/api": "^2.0.0",
-        "@tauri-community/tauri-plugin-torch-api": "link:../.."
+        "@tauri-community/tauri-plugin-torch": "link:../.."
     },
     "devDependencies": {
         "@biomejs/biome": "^1.9.4",
