@@ -25,17 +25,17 @@ Add the Rust crate to your app:
 [dependencies]
 tauri-plugin-torch = "0.1"
 # alternatively with Git:
-tauri-plugin-torch = { git = "https://github.com/sosweetham/tauri-plugin-torch" }
+tauri-plugin-torch = { git = "https://github.com/tauri-community/tauri-plugin-torch" }
 ```
 
 And the JavaScript guest bindings:
 
 ```sh
-pnpm add @sosweetham/tauri-plugin-torch-api
+pnpm add @tauri-community/tauri-plugin-torch
 # or
-npm add @sosweetham/tauri-plugin-torch-api
+npm add @tauri-community/tauri-plugin-torch
 # or
-yarn add @sosweetham/tauri-plugin-torch-api
+yarn add @tauri-community/tauri-plugin-torch
 ```
 
 ## Usage
@@ -75,7 +75,7 @@ import {
     isAvailable,
     isEnabled,
     toggle,
-} from "@sosweetham/tauri-plugin-torch-api";
+} from "@tauri-community/tauri-plugin-torch";
 
 if (await isAvailable()) {
     await enable();
@@ -109,7 +109,7 @@ import {
     getLevel,
     isLevelSupported,
     setLevel,
-} from "@sosweetham/tauri-plugin-torch-api";
+} from "@tauri-community/tauri-plugin-torch";
 
 if (await isLevelSupported()) {
     await setLevel(0.25); // turns the torch on at a quarter strength
@@ -206,7 +206,7 @@ version.
     And install both guest bindings:
 
     ```sh
-    pnpm add @tauri-apps/plugin-barcode-scanner @sosweetham/tauri-plugin-torch-api
+    pnpm add @tauri-apps/plugin-barcode-scanner @tauri-community/tauri-plugin-torch
     ```
 
     If you also need the torch commands on desktop (where they report the torch
@@ -240,7 +240,7 @@ version.
         requestPermissions,
         scan,
     } from "@tauri-apps/plugin-barcode-scanner";
-    import { isAvailable, toggle } from "@sosweetham/tauri-plugin-torch-api";
+    import { isAvailable, toggle } from "@tauri-community/tauri-plugin-torch";
 
     async function startScan() {
         if ((await requestPermissions()) !== "granted") return;

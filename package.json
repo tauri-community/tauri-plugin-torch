@@ -1,5 +1,5 @@
 {
-    "name": "@sosweetham/tauri-plugin-torch-api",
+    "name": "@tauri-community/tauri-plugin-torch",
     "version": "0.1.0",
     "author": "SoSweetHam <ham@kodski.com>",
     "description": "A simple flash/torch control plugin for Tauri applications.",
@@ -19,7 +19,7 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/sosweetham/tauri-plugin-torch"
+        "url": "git+https://github.com/tauri-community/tauri-plugin-torch"
     },
     "keywords": [
         "tauri",
@@ -34,17 +34,17 @@
         "prepublishOnly": "pnpm build",
         "pretest": "pnpm build",
         "lint": "pnpm biome lint --write ./guest-js",
-        "lint-all": "pnpm -F @sosweetham/* lint",
-        "check-lint-all": "pnpm -F @sosweetham/* check-lint",
+        "lint-all": "pnpm -F @tauri-community/* lint",
+        "check-lint-all": "pnpm -F @tauri-community/* check-lint",
         "check-lint": "pnpm biome lint ./guest-js",
         "format": "pnpm biome format --write ./guest-js",
         "check-format": "pnpm biome format ./guest-js",
-        "format-all": "pnpm -F @sosweetham/* format",
-        "check-format-all": "pnpm -F @sosweetham/* check-format",
+        "format-all": "pnpm -F @tauri-community/* format",
+        "check-format-all": "pnpm -F @tauri-community/* check-format",
         "check": "pnpm biome check --write ./guest-js",
-        "check-all": "pnpm -F @sosweetham/* check",
+        "check-all": "pnpm -F @tauri-community/* check",
         "check-types": "tsc --noEmit",
-        "check-types-all": "pnpm -F @sosweetham/* check-types"
+        "check-types-all": "pnpm -F @tauri-community/* check-types"
     },
     "dependencies": {
         "@tauri-apps/api": ">=2.0.0-beta.6"
