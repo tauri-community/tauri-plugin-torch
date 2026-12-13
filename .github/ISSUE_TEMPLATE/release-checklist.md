@@ -3,7 +3,6 @@ name: Release checklist
 about: Steps to cut a release of the crate and the npm package.
 title: "Release vX.Y.Z"
 labels: ["release"]
-assignees: ""
 ---
 
 ## Before tagging
