@@ -23,9 +23,7 @@ Add the Rust crate to your app:
 
 ```toml
 [dependencies]
-tauri-plugin-torch = "0.1"
-# alternatively with Git:
-tauri-plugin-torch = { git = "https://github.com/tauri-community/tauri-plugin-torch" }
+tauri-plugin-torch = "1"
 ```
 
 And the JavaScript guest bindings:
@@ -180,7 +178,7 @@ version.
     ```toml
     [target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
     tauri-plugin-barcode-scanner = "2.5.3"
-    tauri-plugin-torch = "0.1"
+    tauri-plugin-torch = "1"
     ```
 
     Then register them on the mobile-only branch of your builder:
