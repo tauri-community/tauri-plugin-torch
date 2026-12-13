@@ -1,42 +1,28 @@
 ---
-name: Pre-Release Checklist
-about: Ensure all pre-release tasks are completed before a new version is released.
-title: "Pre-Release Checklist - vX.Y.Z"
-labels: ["pre-release", "release-checklist"]
-assignees: ["@coodos", "@SoSweetHam"]
+name: Release checklist
+about: Steps to cut a release of the crate and the npm package.
+title: "Release vX.Y.Z"
+labels: ["release"]
 ---
 
-## **Pre-Release Checklist**
+## Before tagging
 
-_(Must be approved by at least two reviewers before merging the release PR)_
+- [ ] Everything planned for this release is merged into `main`
+- [ ] Version bumped to `X.Y.Z` in `Cargo.toml` and `package.json` (follow semver: breaking changes need a major bump)
+- [ ] `CHANGELOG.md` has a `X.Y.Z` section covering breaking changes, additions, changes and deprecations
+- [ ] README install snippets point at the new version where the major or minor changed
+- [ ] CI checks pass on `main` (`check-all`, `check-lint`, `check-format`)
+- [ ] `cargo publish --dry-run` passes, and `cargo package --list` includes the `android/` and `ios/` sources but no build output or local files
+- [ ] `npm pack --dry-run` lists only `dist-js` and `README.md`
 
-### **1. Code & Build Verification**
+## Testing
 
-- [ ] Feature branches merged into main/stable branch
-- [ ] All merge conflicts resolved
-- [ ] Version number updated in `package.json`
-- [ ] Version number updated in `Cargo.toml`
-- [ ] Build completes successfully without errors
-- [ ] Code linting & formatting checks passed
+- [ ] Example app tested on a real Android device
+- [ ] Example app tested on a real iPhone
+- [ ] Torch during an active barcode scan (Android), if the scanner integration changed
 
-### **2. Testing & QA**
+## Release
 
-- [ ] End-to-end (E2E) tests passed
-- [ ] Manual testing done for critical features
-- [ ] Regression testing completed
-- [ ] No major or high-priority bugs remaining
-
-### **4. Deployment & Rollback Plan**
-
-- [ ] Deployment process tested in staging/pre-production
-- [ ] Rollback strategy documented and tested
-- [ ] Monitoring and alerting configured
-- [ ] Infrastructure scaling verified (if applicable)
-
-### **5. Manual Sanity Checks in Staging**
-
-- [ ] Can create an **organization** using **DID login**
-- [ ] Can create an **organization** using **email login**
-- [ ] Can **subscribe to a plan** successfully
-- [ ] Can **issue a credential**
-- [ ] Can **receive a credential in an identity wallet**
+- [ ] Tag `vX.Y.Z` on `main` and publish a GitHub release with the changelog section as notes
+- [ ] `Publish Crate to crates.io` workflow succeeded, and the version is on crates.io
+- [ ] `Publish Package to npmjs` workflow succeeded, and the version is on npm with provenance

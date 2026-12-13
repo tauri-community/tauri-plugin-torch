@@ -1,6 +1,6 @@
 {
     "name": "@tauri-community/tauri-plugin-torch",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "author": "SoSweetHam <ham@kodski.com>",
     "description": "A simple flash/torch control plugin for Tauri applications.",
     "license": "MIT",
