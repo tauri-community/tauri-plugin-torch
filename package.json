@@ -19,7 +19,7 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/tauri-community/tauri-plugin-torch"
+        "url": "git+https://github.com/tauri-community/tauri-plugin-torch.git"
     },
     "keywords": [
         "tauri",
