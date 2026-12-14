@@ -1,6 +1,6 @@
 [package]
 name = "tauri-plugin-torch"
-version = "1.0.0"
+version = "1.0.1"
 authors = [ "SoSweetHam <ham@kodski.com>" ]
 license = "MIT"
 description = "A simple flash/torch control plugin for Tauri applications."
