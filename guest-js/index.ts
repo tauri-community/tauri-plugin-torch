@@ -28,7 +28,7 @@ export interface EnableOptions {
  *
  * @example
  * ```typescript
- * import { enable } from '@tauri-community/tauri-plugin-torch'
+ * import { enable } from '@tauri-community/plugin-torch'
  * await enable()
  * // at half strength, where supported
  * await enable({ level: 0.5 })
@@ -45,7 +45,7 @@ export async function enable(options?: EnableOptions): Promise<void> {
  *
  * @example
  * ```typescript
- * import { disable } from '@tauri-community/tauri-plugin-torch'
+ * import { disable } from '@tauri-community/plugin-torch'
  * await disable()
  * ```
  */
@@ -60,7 +60,7 @@ export async function disable(): Promise<void> {
  *
  * @example
  * ```typescript
- * import { toggle } from '@tauri-community/tauri-plugin-torch'
+ * import { toggle } from '@tauri-community/plugin-torch'
  * const on = await toggle()
  * ```
  *
@@ -105,7 +105,7 @@ export async function check(): Promise<boolean | null> {
  *
  * @example
  * ```typescript
- * import { isAvailable } from '@tauri-community/tauri-plugin-torch'
+ * import { isAvailable } from '@tauri-community/plugin-torch'
  * if (await isAvailable()) {
  *   // show the torch button
  * }
@@ -128,7 +128,7 @@ export async function isAvailable(): Promise<boolean> {
  *
  * @example
  * ```typescript
- * import { isEnabled } from '@tauri-community/tauri-plugin-torch'
+ * import { isEnabled } from '@tauri-community/plugin-torch'
  * const on = await isEnabled()
  * ```
  */
@@ -153,7 +153,7 @@ export async function isEnabled(): Promise<boolean> {
  *
  * @example
  * ```typescript
- * import { isLevelSupported, setLevel } from '@tauri-community/tauri-plugin-torch'
+ * import { isLevelSupported, setLevel } from '@tauri-community/plugin-torch'
  * if (await isLevelSupported()) {
  *   await setLevel(0.25)
  * }
@@ -169,7 +169,7 @@ export async function setLevel(level: number): Promise<void> {
  *
  * @example
  * ```typescript
- * import { getLevel } from '@tauri-community/tauri-plugin-torch'
+ * import { getLevel } from '@tauri-community/plugin-torch'
  * const level = await getLevel()
  * ```
  */
@@ -190,7 +190,7 @@ export async function getLevel(): Promise<number | null> {
  *
  * @example
  * ```typescript
- * import { isLevelSupported } from '@tauri-community/tauri-plugin-torch'
+ * import { isLevelSupported } from '@tauri-community/plugin-torch'
  * slider.disabled = !(await isLevelSupported())
  * ```
  */

@@ -38,7 +38,7 @@ import {
     isLevelSupported,
     setLevel,
     toggle,
-} from "@tauri-community/tauri-plugin-torch";
+} from "@tauri-community/plugin-torch";
 import { onMount } from "svelte";
 import Greet from "./lib/Greet.svelte";
 

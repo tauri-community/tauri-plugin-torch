@@ -29,11 +29,11 @@ tauri-plugin-torch = "1"
 And the JavaScript guest bindings:
 
 ```sh
-pnpm add @tauri-community/tauri-plugin-torch
+pnpm add @tauri-community/plugin-torch
 # or
-npm add @tauri-community/tauri-plugin-torch
+npm add @tauri-community/plugin-torch
 # or
-yarn add @tauri-community/tauri-plugin-torch
+yarn add @tauri-community/plugin-torch
 ```
 
 ## Usage
@@ -73,7 +73,7 @@ import {
     isAvailable,
     isEnabled,
     toggle,
-} from "@tauri-community/tauri-plugin-torch";
+} from "@tauri-community/plugin-torch";
 
 if (await isAvailable()) {
     await enable();
@@ -107,7 +107,7 @@ import {
     getLevel,
     isLevelSupported,
     setLevel,
-} from "@tauri-community/tauri-plugin-torch";
+} from "@tauri-community/plugin-torch";
 
 if (await isLevelSupported()) {
     await setLevel(0.25); // turns the torch on at a quarter strength
@@ -204,7 +204,7 @@ version.
     And install both guest bindings:
 
     ```sh
-    pnpm add @tauri-apps/plugin-barcode-scanner @tauri-community/tauri-plugin-torch
+    pnpm add @tauri-apps/plugin-barcode-scanner @tauri-community/plugin-torch
     ```
 
     If you also need the torch commands on desktop (where they report the torch
@@ -238,7 +238,7 @@ version.
         requestPermissions,
         scan,
     } from "@tauri-apps/plugin-barcode-scanner";
-    import { isAvailable, toggle } from "@tauri-community/tauri-plugin-torch";
+    import { isAvailable, toggle } from "@tauri-community/plugin-torch";
 
     async function startScan() {
         if ((await requestPermissions()) !== "granted") return;
