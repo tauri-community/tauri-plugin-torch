@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+### Documentation
+
+- The README and the JSDoc examples now use the published npm package name, `@tauri-community/plugin-torch` (#10). The 1.0.0 crate on crates.io showed `@tauri-community/tauri-plugin-torch`, which doesn't exist.
+
+### Changed
+
+- CI workflows use the Node 24 versions of `actions/checkout` and `actions/setup-node` (#9).
+
 ## 1.0.0
 
 ### Breaking changes
