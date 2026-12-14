@@ -4,7 +4,7 @@
 
 ### Breaking changes
 
-- The JS package moved from `@sosweetham/tauri-plugin-torch-api` to `@tauri-community/tauri-plugin-torch` (#7). Update your dependency and imports. The old package is deprecated.
+- The JS package moved from `@sosweetham/tauri-plugin-torch-api` to `@tauri-community/plugin-torch` (#7). Update your dependency and imports. The old package is deprecated.
 - Android `minSdk` is now 24 (was 21), the minimum Tauri supports (#2).
 - `enable`, `disable` and `toggle()` now reject when the torch can't be changed, instead of failing silently (#2).
 - The Rust `Error` enum has a new `InvalidLevel` variant and isn't `#[non_exhaustive]`, so a `match` that lists every variant needs a new arm (#6).
